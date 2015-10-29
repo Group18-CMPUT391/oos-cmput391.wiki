@@ -61,9 +61,9 @@ This module will be used by data curators to upload images, audio recordings, an
 This module can be used by all scientists to search the database for a list of relevant database records, and to download images, audio recordings, and scalar measurements for a given time period in csv format.
 
 The search condition should include
-a list of keywords, and/or
-sensor type and/or location, and
-a time period
+* a list of keywords, and/or
+* sensor type and/or location, and
+* a time period
 
 The search module, upon receiving the above condition, must display a list of all sensor records that
 satisfy the search condition, and
