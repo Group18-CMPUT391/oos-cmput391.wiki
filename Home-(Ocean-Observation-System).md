@@ -77,3 +77,5 @@ This module can be used by all scientist to generate and display an OLAP report 
 * The analysis should be based on data cube information for  the combination of  sensor id, location, and time(according to the values of column date), and report the corresponding average, min, and max values of a sensor.
 * The user must be able to perform generalization (roll up) and specialization (drill down) on six levels of time hierarchies, i.e., daily, weekly, monthly, quarterly, and yearly.
 * To speed up the OLAP operations, you want to materialize the data cube information by creating a fact table/view storing all  information needed.
+
+# **3. Requirements**
