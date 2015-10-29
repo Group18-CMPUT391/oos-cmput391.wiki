@@ -71,7 +71,7 @@ The search module, upon receiving the above condition, must display a list of al
 
 The viewer shall display all the relevant sensor records according to the search specification, together with the thumbnails of the images and a download button for the full size image, the audio files and the scalar data.
 
-data analysis module
+**data analysis module**
 
 This module can be used by all scientist to generate and display an OLAP report for the analysis of scalar data that they are currently subscribed to.
 The analysis should be based on data cube information for  the combination of  sensor id, location, and time(according to the values of column date), and report the corresponding average, min, and max values of a sensor.
