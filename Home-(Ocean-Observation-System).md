@@ -93,11 +93,7 @@ You are free to use the demo source code in the course web page, and you must ex
                                                     
 1. **User Documentation**
 You must submit an electronic copy of the user documentation.
-The user documentation must contain
-
-the installation guideline that tells the user how to install your system, and a user manual for each module.
-
-You document must also be accessible in your web page in the form of help menu.  A popular way is written in Markdown.
+The user documentation must contain the installation guideline that tells the user how to install your system, and a user manual for each module. Your document must also be accessible in your web page in the form of help menu.  A popular way is written in Markdown.
 
 Each group will be asked to demo the system in our lab. The demo will last at most 30 minutes, and please make sure
 the project compiles and runs correctly on the lab machine (CSC 2-19), and your web-pages display correctly using a browser available in the lab machines. You must make sure your system is ready before your scheduled demo.
