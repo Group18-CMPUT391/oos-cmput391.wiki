@@ -28,13 +28,13 @@ The system must contain the information about its users and the collected data. 
 
 > scalar_data (id, sensor_id, date_created, value)
 
-users store the name, password, role, person_id, and time registered for each user;
-persons store the personal information about each person;
-sensor stores information about all available sensors including types and locations;
-subscriptions store who has subscribed to which sensor;
-audio_recordings contains audio files recorded by the audio recording devices in wav format;
-images contain the captured images and thumbnails in jpg format;
-scalar_data contains the hourly measurements for all scalar sensors represented by a floating point value
+* users store the name, password, role, person_id, and time registered for each user;
+* persons store the personal information about each person;
+* sensor stores information about all available sensors including types and locations;
+* subscriptions store who has subscribed to which sensor;
+* audio_recordings contains audio files recorded by the audio recording devices in wav format;
+* images contain the captured images and thumbnails in jpg format;
+* scalar_data contains the hourly measurements for all scalar sensors represented by a floating point value
 
 Note that a person can have different user roles with different user names.
 
