@@ -79,3 +79,6 @@ This module can be used by all scientist to generate and display an OLAP report 
 * To speed up the OLAP operations, you want to materialize the data cube information by creating a fact table/view storing all  information needed.
 
 # **3. Requirements**
+This is a group project, with three students in each group, and of course, all students in a group will receive the same mark for the project. Send an email to Bing Xu (bx3@ualberta.ca) with the list of students in your group before Oct 16.
+
+* Your system must be a three tier system: the database server, the web server, and clients are running on different computer systems that are connected via the Internet. There are many different approaches to interfacing a web site to a database server, such as Java Servlets/JSP and PHP, and you may choose any of these.  You may use Oracle in our lab as the database server, and the Java Tomcat in your C391 account as the web server. The client, however, must be able to access your system using a web browser in any computer system through the Internet (with some restrictions due to recent security concerns).    We will provide support for Java Servlets/JSP, JDBC, and PHP in the lab, and it is your responsibility to make sure your system will work properly during the demo if you choose any other approaches.
