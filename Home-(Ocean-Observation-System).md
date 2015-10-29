@@ -82,3 +82,24 @@ This module can be used by all scientist to generate and display an OLAP report 
 This is a group project, with three students in each group, and of course, all students in a group will receive the same mark for the project. Send an email to Bing Xu (bx3@ualberta.ca) with the list of students in your group before Oct 16.
 
 * Your system must be a three tier system: the database server, the web server, and clients are running on different computer systems that are connected via the Internet. There are many different approaches to interfacing a web site to a database server, such as Java Servlets/JSP and PHP, and you may choose any of these.  You may use Oracle in our lab as the database server, and the Java Tomcat in your C391 account as the web server. The client, however, must be able to access your system using a web browser in any computer system through the Internet (with some restrictions due to recent security concerns).    We will provide support for Java Servlets/JSP, JDBC, and PHP in the lab, and it is your responsibility to make sure your system will work properly during the demo if you choose any other approaches.
+
+* You are required to submit
+
+1.Project Report
+The report must describe the system architecture: all the major modules (classes/methods) used in the system, and relationships among them. For each module, the report must explain how the solutions were implemented, and list all the main SQL statements used. The explanation should be a concise, high level description such that your implementation can be easily understood by its readers. The report should be written in font size 12 and at most 8 pages.
+
+2.Source Code
+You are free to use the demo source code in the course web page, and you must explicitly acknowledge use and respect to the copyright of any source code that you did not develop yourself.                                                          
+
+Follow all the proper programming guidelines learned in your previous courses and add proper comments to make your programs readable. A simple Makefile that will compile all necessary files must be part of your source code.
+
+3.User Documentation
+You must submit an electronic copy of the user documentation.
+The user documentation must contain
+
+the installation guideline that tells the user how to install your system, and a user manual for each module.
+
+You document must also be accessible in your web page in the form of help menu.  A popular way is written in Markdown.
+
+Each group will be asked to demo the system in our lab. The demo will last at most 30 minutes, and please make sure
+the project compiles and runs correctly on the lab machine (CSC 2-19), and your web-pages display correctly using a browser available in the lab machines. You must make sure your system is ready before your scheduled demo.
