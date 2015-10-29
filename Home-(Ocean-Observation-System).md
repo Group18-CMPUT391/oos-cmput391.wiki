@@ -41,18 +41,23 @@ Note that a person can have different user roles with different user names.
 The system must contain the following modules, each with the specified functionalities.
 
 **login module**
+
 This module will be used by all users to login to the system with proper privileges, and to modify their personal information and/or the password.
 
 **sensor and user management module**
+
 This module allows a system administrator to create and remove sensors, as well as to manage (enter, update, or remove) user accounts, i.e., the information stored in tables users and persons.
 
 **subscribe module**
+
 This module will be used by scientists to subscribe to and unsubscribe from sensor data. It should allow a user to list of all sensors, their types, their locations, and their descriptions. The user should also see which sensor he or she is currently subscribed to, and should be able to add or remove subscriptions to sensors.
 
 **uploading module**
+
 This module will be used by data curators to upload images, audio recordings, and scalar measurements in batches, after possible processing and annotations in the description field. In reality, some of these data may be automatically uploaded from the sensors to the database. In this project, however, you are asked to implement this module to upload all the data stored in the user's local file system to the database.
 
 **search module**
+
 This module can be used by all scientists to search the database for a list of relevant database records, and to download images, audio recordings, and scalar measurements for a given time period in csv format.
 
 The search condition should include
