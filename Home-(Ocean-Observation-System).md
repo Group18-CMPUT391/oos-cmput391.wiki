@@ -66,8 +66,8 @@ The search condition should include
 * a time period
 
 The search module, upon receiving the above condition, must display a list of all sensor records that
-satisfy the search condition, and
-should be visible to the user/scientists, i.e., they should not see data they have not subscribed to.
+* satisfy the search condition, and
+* should be visible to the user/scientists, i.e., they should not see data they have not subscribed to.
 
 The viewer shall display all the relevant sensor records according to the search specification, together with the thumbnails of the images and a download button for the full size image, the audio files and the scalar data.
 
