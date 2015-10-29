@@ -10,7 +10,7 @@ The OOS will be used by the following classes (types) of users, and each is prov
 ·data curator (users who are allowed to upload data),
 ·scientist (users who subscribe to certain sensor data that they can view, query and download)
 
-**# 2. System Specification**
+# **2. System Specification**
 
 The system must contain the information about its users and the collected data. For your convenience, the following tables have been specified using the givenscriptand they must not be altered. Please download the setup.sql (see link below) to generate the tables. You may create supplementary tables and/or sequences, depending on your own implementation.
 users (user_name, password, role, person_id, date_registered)
