@@ -97,3 +97,12 @@ The user documentation must contain the installation guideline that tells the us
 
 Each group will be asked to demo the system in our lab. The demo will last at most 30 minutes, and please make sure
 the project compiles and runs correctly on the lab machine (CSC 2-19), and your web-pages display correctly using a browser available in the lab machines. You must make sure your system is ready before your scheduled demo.
+
+# **4. Important Dates**
+Oct 16: Group Registration Deadline
+
+Nov 3-6: Progress Check
+
+Nov 23: Submission Deadline
+
+Nov 24 - Dec 4: Demo
