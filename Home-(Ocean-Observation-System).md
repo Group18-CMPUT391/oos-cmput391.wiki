@@ -90,6 +90,7 @@ The report must describe the system architecture: all the major modules (classes
 
 1. **Source Code**
 You are free to use the demo source code in the course web page, and you must explicitly acknowledge use and respect to the copyright of any source code that you did not develop yourself.
+
 Follow all the proper programming guidelines learned in your previous courses and add proper comments to make your programs readable. A simple Makefile that will compile all necessary files must be part of your source code.
                                                     
 1. **User Documentation**
