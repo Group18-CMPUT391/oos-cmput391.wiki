@@ -15,11 +15,17 @@ The OOS will be used by the following classes (types) of users, and each is prov
 The system must contain the information about its users and the collected data. For your convenience, the following tables have been specified using the givenscriptand they must not be altered. Please download the setup.sql (see link below) to generate the tables. You may create supplementary tables and/or sequences, depending on your own implementation.
 
 > users (user_name, password, role, person_id, date_registered)
+
 > persons (person_id, first_name, last_name, address, email, phone)
+
 > sensors (sensor_id, location, sensor_type, description)
+
 > subscriptions (sensor_id,person_id)
+
 > audio_recordings (recording_id, sensor_id, date_created, length, recorded_data, description)
+
 > images (image_id, sensor_id, date_created , recorded_data, thumbnail, description)
+
 > scalar_data (id, sensor_id, date_created, value)
 
 users store the name, password, role, person_id, and time registered for each user;
