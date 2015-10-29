@@ -106,3 +106,44 @@ Nov 3-6: Progress Check
 Nov 23: Submission Deadline
 
 Nov 24 - Dec 4: Demo
+
+# **5. Marking Guidelines**
+The project will be marked according the following schema.
+
+Project Report
+
+10%
+
+User Document
+
+15%
+
+Implementation
+
+65%
+
+Code quality
+
+10%
+
+The mark for the project report, and user documentation will be based on your understanding of the application system, the description of your implementation strategies, clarity of your document, and of course, English writing.
+
+You must follow proper programming guidelines learned in your previous courses. Poorly documented programs and ill program logic will lead to the deduction of marks.
+
+# **6. Instructions for Submission**
+
+Pack everything in a single zipped file. After unzip, there should be the following folders
+./report, ./document, ./code
+
+
+And an additional file: group.txt
+
+The format for group.txt is:
+
+name1   csid1   student id1
+
+name2   csid2   student id2
+
+name3   csid3   student id3
+
+Only one submission per group
