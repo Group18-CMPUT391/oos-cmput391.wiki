@@ -1,149 +1,141 @@
-Welcome to the OOS-CMPUT391 wiki!
+# Ocean Observation System
 
-# **1. Introduction**
+Ocean Observation System is a JSP HTML5 website that is connected to Oracle sql Database. This is connected through JDBC.The webserver is connected by TomCat.
 
-In this project you are going to develop a web-based database application system, called Ocean Observation System.
-An Ocean Observation System (OOS) is a computer information system that stores and processes different types of data for an ocean observatory. Those data are produced by a wide range of different sensors, placed at different locations. The sensor types include underwater cameras that capture images, underwater microphones that captures sound data, and a number of different sensors for scalar measurement of water temperature, oxygen concentration, salinity, conductivity, and others. Images and sound data are collected at irregular time points (when requested by a scientist or triggered by a motion sensor); scalar data is collected every hour.
+>An Ocean Observation System (OOS) is a computer information system that stores and processes different types of data for an ocean observatory. Those data are produced by a wide range of different sensors, placed at different locations. The sensor types include underwater cameras that capture images, underwater microphones that captures sound data, and a number of different sensors for scalar measurement of water temperature, oxygen concentration, salinity, conductivity, and others. Images and sound data are collected at irregular time points (when requested by a scientist or triggered by a motion sensor); scalar data is collected every hour.
 
-The OOS will be used by the following classes (types) of users, and each is provided with specific functions.
-·administrator,
-·data curator (users who are allowed to upload data),
-·scientist (users who subscribe to certain sensor data that they can view, query and download)
+|Table of Contents|
+|---------------------------|
+|[Modules](#modules)|
+|  - [Login Module](#login-module)|
+|  - [Search Module](#search-module)|
+|  - [Sensor and User Management Module](#sensor-and-user-management-module)|
+|  - [Subscribe Module](#subscribe-module)|
+|  - [Uploading Module](#uploading-module)|
+|  - [Data Analysis Module](#data-analysis-module)|
+|[Installation](#installation)|
+|[Sources Used](#sources-used)|
 
-# **2. System Specification**
+## Modules
+### Login Module
 
-The system must contain the information about its users and the collected data. For your convenience, the following tables have been specified using the givenscriptand they must not be altered. Please download the setup.sql (see link below) to generate the tables. You may create supplementary tables and/or sequences, depending on your own implementation.
+The login module is contains two parts, the login section and personal/password change section.
 
-> users (user_name, password, role, person_id, date_registered)
+In the login section the user is given inputs to input a username and password. Depending on what type the user is they are given certain areas of the website to view. For example the if the user is administrator then they are given the view to create and change users, but this view is not available to the scientist or data manager.
 
-> persons (person_id, first_name, last_name, address, email, phone)
+### Search Module
 
-> sensors (sensor_id, location, sensor_type, description)
+This module allows the user to search from the database for sensors that they are subscribed to between different dates. The first field is the inputing keywords for searching audio and image description or seaching scalar values. The second is searching location of sensors. The sensor type field allow the search of different sensors. Finally the last field is setting the range of dates you are searching between. 
 
-> subscriptions (sensor_id,person_id)
+They can either input keyword/value, sensor type or location or all of them.
 
-> audio_recordings (recording_id, sensor_id, date_created, length, recorded_data, description)
+This is all done in one page, the search page.
 
-> images (image_id, sensor_id, date_created , recorded_data, thumbnail, description)
+### Sensor and User Management Module
 
-> scalar_data (id, sensor_id, date_created, value)
+This modual allows only the admin to add delete sensors and also admin is the only one that can mange users. The admin can create/delete users and also to change the password for the user.
 
-* **users** store the name, password, role, person_id, and time registered for each user;
-* **persons** store the personal information about each person;
-* **sensor** stores information about all available sensors including types and locations;
-* **subscriptions** store who has subscribed to which sensor;
-* **audio_recordings** contains audio files recorded by the audio recording devices in wav format;
-* **images** contain the captured images and thumbnails in jpg format;
-* **scalar_data** contains the hourly measurements for all scalar sensors represented by a floating point value
+When the admin click "User and Sensor Management" a popup box will apear and 4 choices will be available :
 
-Note that a person can have different user roles with different user names.
+###### This is a New User 
 
-The system must contain the following modules, each with the specified functionalities.
-
-**login module**
-
-This module will be used by all users to login to the system with proper privileges, and to modify their personal information and/or the password.
-
-**sensor and user management module**
-
-This module allows a system administrator to create and remove sensors, as well as to manage (enter, update, or remove) user accounts, i.e., the information stored in tables users and persons.
-
-**subscribe module**
-
-This module will be used by scientists to subscribe to and unsubscribe from sensor data. It should allow a user to list of all sensors, their types, their locations, and their descriptions. The user should also see which sensor he or she is currently subscribed to, and should be able to add or remove subscriptions to sensors.
-
-**uploading module**
-
-This module will be used by data curators to upload images, audio recordings, and scalar measurements in batches, after possible processing and annotations in the description field. In reality, some of these data may be automatically uploaded from the sensors to the database. In this project, however, you are asked to implement this module to upload all the data stored in the user's local file system to the database.
-
-**search module**
-
-This module can be used by all scientists to search the database for a list of relevant database records, and to download images, audio recordings, and scalar measurements for a given time period in csv format.
-
-The search condition should include
-* a list of keywords, and/or
-* sensor type and/or location, and
-* a time period
-
-The search module, upon receiving the above condition, must display a list of all sensor records that
-* satisfy the search condition, and
-* should be visible to the user/scientists, i.e., they should not see data they have not subscribed to.
-
-The viewer shall display all the relevant sensor records according to the search specification, together with the thumbnails of the images and a download button for the full size image, the audio files and the scalar data.
-
-**data analysis module**
-
-This module can be used by all scientist to generate and display an OLAP report for the analysis of scalar data that they are currently subscribed to.
-* The analysis should be based on data cube information for  the combination of  sensor id, location, and time(according to the values of column date), and report the corresponding average, min, and max values of a sensor.
-* The user must be able to perform generalization (roll up) and specialization (drill down) on six levels of time hierarchies, i.e., daily, weekly, monthly, quarterly, and yearly.
-* To speed up the OLAP operations, you want to materialize the data cube information by creating a fact table/view storing all  information needed.
-
-# **3. Requirements**
-This is a group project, with three students in each group, and of course, all students in a group will receive the same mark for the project. Send an email to Bing Xu (bx3@ualberta.ca) with the list of students in your group before Oct 16.
-
-* Your system must be a three tier system: the database server, the web server, and clients are running on different computer systems that are connected via the Internet. There are many different approaches to interfacing a web site to a database server, such as Java Servlets/JSP and PHP, and you may choose any of these.  You may use Oracle in our lab as the database server, and the Java Tomcat in your C391 account as the web server. The client, however, must be able to access your system using a web browser in any computer system through the Internet (with some restrictions due to recent security concerns).    We will provide support for Java Servlets/JSP, JDBC, and PHP in the lab, and it is your responsibility to make sure your system will work properly during the demo if you choose any other approaches.
-
-* You are required to submit
-
-1. **Project Report**
-The report must describe the system architecture: all the major modules (classes/methods) used in the system, and relationships among them. For each module, the report must explain how the solutions were implemented, and list all the main SQL statements used. The explanation should be a concise, high level description such that your implementation can be easily understood by its readers. The report should be written in font size 12 and at most 8 pages.
-
-1. **Source Code**
-You are free to use the demo source code in the course web page, and you must explicitly acknowledge use and respect to the copyright of any source code that you did not develop yourself.Follow all the proper programming guidelines learned in your previous courses and add proper comments to make your programs readable. A simple Makefile that will compile all necessary files must be part of your source code.
-                                                    
-1. **User Documentation**
-You must submit an electronic copy of the user documentation.
-The user documentation must contain the installation guideline that tells the user how to install your system, and a user manual for each module. Your document must also be accessible in your web page in the form of help menu.  A popular way is written in Markdown.
-
-Each group will be asked to demo the system in our lab. The demo will last at most 30 minutes, and please make sure
-the project compiles and runs correctly on the lab machine (CSC 2-19), and your web-pages display correctly using a browser available in the lab machines. You must make sure your system is ready before your scheduled demo.
-
-# **4. Important Dates**
-Oct 16: Group Registration Deadline
-
-Nov 3-6: Progress Check
-
-Nov 23: Submission Deadline
-
-Nov 24 - Dec 4: Demo
-
-# **5. Marking Guidelines**
-The project will be marked according the following schema.
-
-Project Report
-
-10%
-
-User Document
-
-15%
-
-Implementation
-
-65%
-
-Code quality
-
-10%
-
-The mark for the project report, and user documentation will be based on your understanding of the application system, the description of your implementation strategies, clarity of your document, and of course, English writing.
-
-You must follow proper programming guidelines learned in your previous courses. Poorly documented programs and ill program logic will lead to the deduction of marks.
-
-# **6. Instructions for Submission**
-
-Pack everything in a single zipped file. After unzip, there should be the following folders
-./report, ./document, ./code
+This will bring admin to a page where there will be a table that have inputs for the admin to add new person. The phone number will check if you entered 10 digits number and the email will check for proper email. This will check if email is not in system.
 
 
-And an additional file: group.txt
+###### This is an Existing User 
 
-The format for group.txt is:
+This is adding a new user to an existing person. The admin will input an existing email and username and password. This will check if email exist and that the username does not conflict.
 
-name1   csid1   student id1
+###### Manage User 
 
-name2   csid2   student id2
+This page will populate a list of users that can be deleted or updated. The admin will select a user by clicking the checkbox correspoding to that user. Selecting "Updating Password" will bring the user to a page where they can change their password. "Updating Personal" gives the option to edit the personal information for that user. "Delete" will just remove the user from the system and they will disapear from the list. Note the current administrator will not appear on the list; This is to protect from deleting all admin. If the admin wants to edit his or her info they can click "Account Settings" at the top of the page to change admin's own information.
 
-name3   csid3   student id3
+###### Manage Sensors
 
-Only one submission per group
+This will bring the user to the sensor page. There will be a table to the left to allow the admin to create or delete sensors.
+Clicking "Delete/View sensors" will give a list of sensors and also the ability to delete sensors. The "New Sensor" will give the admin the ablility to add new sensors.
+
+### Subscribe Module
+
+This module available only to the scientist allows the scientist to subscribe to different sensor datas. They do not subscribe to sensors directly. Once in the subsription page the scientist has two option add subscription and delete/view subscription. The add subscrition will list subscritions that are available to be subscribed. Once a data has been subscribbed to the data will be removed from view. Delete/view subscriptions lists the scientist's subscriptions and once the scientist unsubscibs the data will disappear. The scientist can click on the sensor page to see more detail.
+
+### Uploading Module
+
+This modual is only for the data manager. He or she will click on the sensor page and to the left he will be able to see the different types of sensors that he/she can add. Although this page is available to the scientist and the admin
+the left table will change depending on who accesses that page.
+
+###Data Analysis Module
+
+This module is accessed by scientists. He or she will click the drop-box in order to access the sensor_id values that they are subscribed to. Once you select the sensor_id, a table will be printed showing the yearly minimum, maximum and average of each year. Right below, another field will ask for what year you would like to do the data analysis on. Once the year is chosen, select to what time hierarchy you would like to perform the analysis on, choosing from either daily, weekly, or quarterly. Once you click submit, a table is produced below showing the Analysis of drilldown from year onto what time hierarchy was chose.  
+
+
+## Installation
+***Step 1:*** Since this site uses TomCat please place the souce code in the webbapps folder in TomCat. 
+
+***Step 2:*** Once this is done please makes sure you edit Db.java to your database information.
+```sh
+oos-cmput391/WEB-INF/classes/util/Db.java
+```
+```java
+32    static final String USERNAME = "Username";
+33    static final String PASSWORD = "*****";
+34    // JDBC driver name and database URL
+35    static final String DRIVER_NAME = "oracle.jdbc.driver.OracleDriver";
+36    static final String DB_URL = "jdbc:oracle:thin:@gwynne.cs.ualberta.ca:1521:CRS";
+```
+
+***Step 3:*** (Note this is optional) Edit your class path to include all of the following files:
+```sh
+oos-cmput391/WEB-INF/lib/servlet-api.jar
+oos-cmput391/WEB-INF/lib/commons-fileupload-1.3.1.jar
+oos-cmput391/WEB-INF/lib/commons-io-2.4.jar
+oos-cmput391/WEB-INF/lib/ojdbc6.jar
+oos-cmput391/WEB-INF/lib/thumbnailator-0.4.8.jar
+```
+
+***Step 4:*** In the classe folder run the make file to compile all the java codes. The classes folder is located in: 
+```sh
+oos-cmput391/WEB-INF/classes 
+```
+```sh
+$ make all
+```
+
+***Step 5:*** Start Tomcat 
+```sh
+$ catalina start 
+$ catalina stop
+```
+Note : You may need to run the server from the location catalina is installed and in that case you would run it. 
+(to stop <kbd>ctrl</kbd>+<kbd>C</kbd> in the terminal where tomcat is and then call the shutdown)
+```sh
+$ ./catalina.sh start
+$ ./catalina.sh stop
+```
+or
+```sh
+$ starttomcat
+```
+
+Note: Only available in the university of Alerta computer labs. (to stop <kbd>ctrl</kbd>+<kbd>C</kbd> in the terminal where tomcat is)
+
+***Step 6:*** Now you can go to web and view the site
+```sh
+http://[serverURL]/oos-cmput391/
+```
+
+## Sources Used
+
+Used the example code from class
+* Audio Stream to file: https://forum.processing.org/two/discussion/4339/how-to-save-a-wav-file-using-audiosystem-and-audioinputstream-of-javasound
+* Blob to byte-array: http://stackoverflow.com/questions/6662432/easiest-way-to-convert-a-blob-into-a-byte-array
+* Blob to image to display on jsp: http://stackoverflow.com/questions/2438375/how-to-convert-bufferedimage-to-image-to-display-on-jsp
+* Bufferedimage to blob: http://stackoverflow.com/questions/7645068/how-can-i-convert-a-bufferedimage-object-into-an-inputstream-or-a-blob
+* Check if ResultSet is empty: http://stackoverflow.com/questions/867194/java-resultset-how-to-check-if-there-are-any-results
+* Create thumbnail (thumbnailer lib): https://github.com/coobird/thumbnailator/wiki/Examples
+* Create checkbox and push value to servlet: http://stackoverflow.com/questions/19562140/delete-a-row-from-table-and-database-on-clicking-checkbox-using-jsp
+* Dialog box: https://jqueryui.com/dialog/
+* Files to database: http://www.codejava.net/coding/upload-files-to-database-servlet-jsp-mysql
+* Inputstream for html file upload: http://stackoverflow.com/questions/5730532/values-of-input-text-fields-in-a-html-multipart-form
+* Submit checkbox check: http://stackoverflow.com/questions/22557055/submit-form-only-if-at-least-one-checkbox-is-checked
+* Write text lines to Outputstream: http://www.tutorialspoint.com/java/io/outputstreamwriter_write_string.htm
